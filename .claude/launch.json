@@ -4,8 +4,21 @@
     {
       "name": "portfolio-dev",
       "runtimeExecutable": "sh",
-      "runtimeArgs": ["-c", "npm run dev -- --port ${PORT:-5173}"],
+      "runtimeArgs": [
+        "-c",
+        "npm run dev -- --port ${PORT:-5173}"
+      ],
       "port": 5173,
+      "autoPort": true
+    },
+    {
+      "name": "pages-functions",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "npx wrangler@4 pages dev dist --port ${PORT:-8788} --r2 RESUME_BUCKET=resume-local --binding TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA"
+      ],
+      "port": 8788,
       "autoPort": true
     }
   ]
