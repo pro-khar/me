@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ChevronDown, Download } from "lucide-react";
 import {
   Drawer,
@@ -12,8 +13,10 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "../ui/tooltip";
+import { ResumeDialog } from "../ResumeGate/ResumeDialog";
 
 function Navbar() {
+  const [resumeOpen, setResumeOpen] = useState(false);
   const navElement: { name: string; href: string; comingSoon?: boolean }[] = [
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
@@ -27,12 +30,25 @@ function Navbar() {
       <div className="md:flex hidden items-center font-ibm-mono font-medium fixed top-2 z-50">
         <TooltipProvider delayDuration={100}>
           <div className="flex border-black border-[3px] border-r-0">
+            <a
+              href="#hero"
+              aria-label="Back to top"
+              className="flex items-center gap-2 bg-[#0086e6] text-white border-r-[3px] border-black lg:pr-3"
+            >
+              <img src="/logo.svg" alt="" className="size-12 shrink-0" />
+              <span className="hidden lg:flex flex-col uppercase leading-none">
+                <span className="text-[10px] tracking-widest text-white/75">
+                  since
+                </span>
+                <span className="text-sm font-semibold">2020</span>
+              </span>
+            </a>
             {navElement.map((nav, i) => {
               const link = (
                 <a
                   key={nav.href}
                   href={nav.href}
-                  className="bg-[#24b5cf] dark:bg-zinc-700/55 backdrop-blur-md px-4 py-3 hover:text-white hover:bg-zinc-700 dark:hover:bg-zinc-500 transition-all duration-300"
+                  className="bg-[#24b5cf] dark:bg-zinc-700/55 backdrop-blur-md px-3 lg:px-4 py-3 hover:text-white hover:bg-zinc-700 dark:hover:bg-zinc-500 transition-all duration-300"
                 >
                   <span className="text-white mr-1">0{i + 1}</span>
                   {nav.name}
@@ -49,12 +65,13 @@ function Navbar() {
             })}
           </div>
         </TooltipProvider>
-        <a
-          href="https://drive.google.com/file/d/1R_Bv-jHbsIWwBD3YkWBCisLTFOJJoh6P/view?usp=sharing"
-          className="bg-primary dark:bg-zinc-500 border-black border-[3px] px-4 py-3 hover:text-white hover:bg-zinc-700 dark:hover:bg-zinc-800 transition-all duration-300 flex gap-2"
+        <button
+          type="button"
+          onClick={() => setResumeOpen(true)}
+          className="bg-primary dark:bg-zinc-500 border-black border-[3px] px-3 lg:px-4 py-3 hover:text-white hover:bg-zinc-700 dark:hover:bg-zinc-800 transition-all duration-300 flex gap-2"
         >
           <Download /> Resume
-        </a>
+        </button>
       </div>
 
       <Drawer>
@@ -85,17 +102,17 @@ function Navbar() {
             ))}
             <DrawerClose asChild>
               <Button
-                asChild
+                onClick={() => setResumeOpen(true)}
                 className="dark:border-white/55 dark:text-white py-6 w-full bg-primary hover:bg-zinc-700 dark:hover:bg-zinc-500 hover:text-white"
               >
-                <a href="https://drive.google.com/file/d/1R_Bv-jHbsIWwBD3YkWBCisLTFOJJoh6P/view?usp=sharing">
-                  <Download /> Resume
-                </a>
+                <Download /> Resume
               </Button>
             </DrawerClose>
           </div>
         </DrawerContent>
       </Drawer>
+
+      <ResumeDialog open={resumeOpen} onOpenChange={setResumeOpen} />
     </>
   );
 }
